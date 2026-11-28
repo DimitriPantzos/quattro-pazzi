@@ -1,9 +1,14 @@
 import type { Metadata } from "next"
+import { Suspense } from "react"
 import { Inter, Playfair_Display, Italiana } from "next/font/google"
+import { GoogleAnalytics } from "@next/third-parties/google"
 import { Toaster } from "sonner"
+import { RoutePageViews } from "@/components/analytics/RoutePageViews"
+import { TrackedClickListener } from "@/components/analytics/TrackedClickListener"
 import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
 import { JsonLd } from "@/components/seo/JsonLd"
+import { GA_MEASUREMENT_ID } from "@/lib/analytics"
 import { BRAND, SOCIAL, LOCATION } from "@/lib/locations"
 import "./globals.css"
 
@@ -123,6 +128,11 @@ export default function RootLayout({
         <main>{children}</main>
         <Footer />
         <Toaster position="bottom-right" richColors />
+        <TrackedClickListener />
+        <Suspense fallback={null}>
+          <RoutePageViews />
+        </Suspense>
+        <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
       </body>
     </html>
   )

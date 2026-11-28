@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
+import { trackEvent } from "@/lib/track-event"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
@@ -35,6 +36,7 @@ export function CateringForm() {
 
       if (!res.ok) throw new Error("Failed to submit")
 
+      trackEvent("generate_lead", { form_name: "catering" })
       toast.success("Inquiry submitted! We'll be in touch soon.")
       e.currentTarget.reset()
     } catch {
