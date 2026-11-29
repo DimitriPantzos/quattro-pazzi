@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { LOCATION } from "@/lib/locations"
 
 export function EventForm() {
   const [pending, setPending] = useState(false)
@@ -71,7 +72,7 @@ export function EventForm() {
             name="phone"
             type="tel"
             required
-            placeholder="(203) 000-0000"
+            placeholder={LOCATION.phoneFormatted}
           />
         </div>
         <div className="space-y-2">
