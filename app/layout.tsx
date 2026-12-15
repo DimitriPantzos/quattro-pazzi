@@ -9,7 +9,8 @@ import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { GA_MEASUREMENT_ID } from "@/lib/analytics"
-import { BRAND, SOCIAL, LOCATION } from "@/lib/locations"
+import { BRAND } from "@/lib/locations"
+import { restaurantSchema } from "@/lib/seo"
 import "./globals.css"
 
 const inter = Inter({
@@ -96,34 +97,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${playfairDisplay.variable} ${italiana.variable}`}>
       <body className="min-h-screen antialiased">
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            name: BRAND.name,
-            url: BRAND.url,
-            description: BRAND.description,
-            foundingDate: String(BRAND.founded),
-            sameAs: [SOCIAL.instagram, SOCIAL.facebook],
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: LOCATION.address,
-              addressLocality: LOCATION.city,
-              addressRegion: LOCATION.state,
-              postalCode: LOCATION.zip,
-              addressCountry: "US",
-            },
-            contactPoint: [
-              {
-                "@type": "ContactPoint",
-                telephone: `+1${LOCATION.phone}`,
-                contactType: "customer service",
-                areaServed: "US",
-                availableLanguage: "English",
-              },
-            ],
-          }}
-        />
+        <JsonLd data={restaurantSchema} />
         <Header />
         <main>{children}</main>
         <Footer />

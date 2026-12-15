@@ -4,16 +4,15 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema"
 import { HeroSection } from "@/components/sections/HeroSection"
-import { LOCATION, BRAND } from "@/lib/locations"
+import { LOCATION } from "@/lib/locations"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Order Online | Pickup",
   description:
     "Order online from Quattro Pazzi in Fairfield, CT. Pickup via Toast. Authentic Italian food ready when you arrive.",
-  alternates: {
-    canonical: `${BRAND.url}/order`,
-  },
-}
+  path: "/order",
+})
 
 export default function OrderPage() {
   return (

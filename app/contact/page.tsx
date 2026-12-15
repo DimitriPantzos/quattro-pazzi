@@ -5,61 +5,19 @@ import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema"
 import { HeroSection } from "@/components/sections/HeroSection"
 import { ContactForm } from "@/components/forms/ContactForm"
 import { LOCATION, SOCIAL, BRAND } from "@/lib/locations"
-import { JsonLd } from "@/components/seo/JsonLd"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact Us | Location, Hours & Directions",
   description:
     "Contact Quattro Pazzi in Fairfield, CT. Located at 1599 Post Road. Find hours, directions, and phone number. Send us a message.",
-  alternates: {
-    canonical: `${BRAND.url}/contact`,
-  },
-}
+  path: "/contact",
+})
 
 export default function ContactPage() {
   return (
     <>
       <BreadcrumbSchema items={[{ name: "Contact", href: "/contact" }]} />
-
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Restaurant",
-          name: BRAND.name,
-          description: BRAND.description,
-          url: BRAND.url,
-          telephone: `+1${LOCATION.phone}`,
-          servesCuisine: BRAND.cuisines,
-          priceRange: BRAND.priceRange,
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: LOCATION.address,
-            addressLocality: LOCATION.city,
-            addressRegion: LOCATION.state,
-            postalCode: LOCATION.zip,
-            addressCountry: "US",
-          },
-          geo: {
-            "@type": "GeoCoordinates",
-            latitude: LOCATION.geo.lat,
-            longitude: LOCATION.geo.lng,
-          },
-          openingHoursSpecification: [
-            {
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday"],
-              opens: "11:30",
-              closes: "21:00",
-            },
-            {
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: ["Friday", "Saturday", "Sunday"],
-              opens: "11:30",
-              closes: "22:00",
-            },
-          ],
-        }}
-      />
 
       <HeroSection
         title="Contact Us"

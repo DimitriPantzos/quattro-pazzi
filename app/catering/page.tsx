@@ -1,21 +1,19 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import Link from "next/link"
 import { Users, Utensils, Building2, PartyPopper, ExternalLink } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema"
 import { HeroSection } from "@/components/sections/HeroSection"
 import { Button } from "@/components/ui/button"
-import { BRAND, LOCATION } from "@/lib/locations"
+import { LOCATION } from "@/lib/locations"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Catering | Italian Catering in Fairfield CT",
   description:
     "Quattro Pazzi catering for events of all sizes. Authentic Italian cuisine for corporate events, celebrations, and private gatherings in Fairfield, CT.",
-  alternates: {
-    canonical: `${BRAND.url}/catering`,
-  },
-}
+  path: "/catering",
+})
 
 const PACKAGES = [
   {

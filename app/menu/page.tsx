@@ -4,16 +4,15 @@ import { HeroSection } from "@/components/sections/HeroSection"
 import { MenuTabNav } from "@/components/menu/MenuTabNav"
 import { CTABanner } from "@/components/sections/CTABanner"
 import { BRAND } from "@/lib/locations"
+import { pageMetadata } from "@/lib/seo"
 import { JsonLd } from "@/components/seo/JsonLd"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Menu | Dinner, Lunch, Lunch Price Fix $20 & Drinks",
   description:
     "Explore the Quattro Pazzi menu. $20 Lunch Price Fix special Monday-Friday. Authentic Italian pasta, seafood, steaks, salads, and extensive wine and cocktail list.",
-  alternates: {
-    canonical: `${BRAND.url}/menu`,
-  },
-}
+  path: "/menu",
+})
 
 export default function MenuPage() {
   return (

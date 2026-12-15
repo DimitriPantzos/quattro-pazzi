@@ -5,16 +5,15 @@ import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema"
 import { HeroSection } from "@/components/sections/HeroSection"
 import { Button } from "@/components/ui/button"
 import { BRAND } from "@/lib/locations"
+import { pageMetadata } from "@/lib/seo"
 import Link from "next/link"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Us | Our Story",
   description:
     "Quattro Pazzi has been Fairfield, CT's beloved Italian restaurant since 1997. Authentic cuisine, warm hospitality, and a passion for great food.",
-  alternates: {
-    canonical: `${BRAND.url}/about`,
-  },
-}
+  path: "/about",
+})
 
 export default function AboutPage() {
   return (

@@ -3,16 +3,15 @@ import Image from "next/image"
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema"
 import { HeroSection } from "@/components/sections/HeroSection"
 import { Button } from "@/components/ui/button"
-import { BRAND, SOCIAL } from "@/lib/locations"
+import { SOCIAL } from "@/lib/locations"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Gallery | Photos",
   description:
     "Browse photos of Quattro Pazzi in Fairfield, CT. Our food, restaurant, events, and more.",
-  alternates: {
-    canonical: `${BRAND.url}/gallery`,
-  },
-}
+  path: "/gallery",
+})
 
 const GALLERY_ITEMS = [
   { src: "/images/food/chicken-milanese.jpg", alt: "Chicken milanese with Caesar salad and cocktails", tall: false },

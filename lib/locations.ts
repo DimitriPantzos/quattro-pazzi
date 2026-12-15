@@ -53,7 +53,7 @@ export const LOCATION: Location = {
 export const SOCIAL = {
   instagram: "https://instagram.com/quattropazzi",
   instagramHandle: "@quattropazzi",
-  facebook: "https://facebook.com/quattropazzicafe",
+  facebook: "https://www.facebook.com/quattropazzifairfield",
   facebookHandle: "Quattro Pazzi",
 } as const
 
