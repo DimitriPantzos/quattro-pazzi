@@ -4,16 +4,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema"
 import { HeroSection } from "@/components/sections/HeroSection"
 import { EventForm } from "@/components/forms/EventForm"
-import { BRAND } from "@/lib/locations"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Private Events | Private Dining in Fairfield CT",
   description:
     "Host your private event at Quattro Pazzi. Rehearsal dinners, corporate events, birthday celebrations, and intimate gatherings in Fairfield, CT.",
-  alternates: {
-    canonical: `${BRAND.url}/events`,
-  },
-}
+  path: "/events",
+})
 
 const EVENT_TYPES = [
   {

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next"
-import { BRAND } from "@/lib/locations"
+import { BRAND } from "../lib/locations.ts"
 
 export default function robots(): MetadataRoute.Robots {
   return {

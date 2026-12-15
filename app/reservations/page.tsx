@@ -3,16 +3,15 @@ import { Phone, Clock, Users } from "lucide-react"
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema"
 import { HeroSection } from "@/components/sections/HeroSection"
 import { ReservationWidget } from "@/components/integrations/OpenTableWidget"
-import { LOCATION, BRAND } from "@/lib/locations"
+import { LOCATION } from "@/lib/locations"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Reservations | Book a Table",
   description:
     "Make a reservation at Quattro Pazzi in Fairfield, CT. Book online through Toast Tables or call us. Walk-ins always welcome.",
-  alternates: {
-    canonical: `${BRAND.url}/reservations`,
-  },
-}
+  path: "/reservations",
+})
 
 export default function ReservationsPage() {
   return (
