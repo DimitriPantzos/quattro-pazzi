@@ -94,9 +94,12 @@ export default function HomePage() {
               The Art of
               <br />
               <span className="italic text-rosso-400">Italian</span> Dining
+              <br />
+              in Fairfield
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70 sm:text-xl">
-              Handmade pasta, fresh seafood, craft cocktails, and an award-winning wine list.
+              Our Italian restaurant in Fairfield, CT serves handmade pasta, fresh
+              seafood, craft cocktails, and an award-winning wine list.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <Button
