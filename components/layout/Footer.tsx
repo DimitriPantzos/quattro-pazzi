@@ -3,6 +3,7 @@ import Image from "next/image"
 import { MapPin, Phone, Clock, Instagram } from "lucide-react"
 import { LOCATION, SOCIAL, BRAND } from "@/lib/locations"
 import { Separator } from "@/components/ui/separator"
+import { HolidayHoursNotice } from "@/components/hours/HolidayHoursNotice"
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
@@ -77,6 +78,7 @@ export function Footer() {
                   Mon&ndash;Thu: 11:30 AM &ndash; 9 PM
                   <br />
                   Fri&ndash;Sun: 11:30 AM &ndash; 10 PM
+                  <HolidayHoursNotice compact />
                 </span>
               </li>
             </ul>

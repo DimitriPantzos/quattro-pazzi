@@ -9,12 +9,16 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { JsonLd } from "@/components/seo/JsonLd"
+import { HolidayHoursNotice } from "@/components/hours/HolidayHoursNotice"
+import { HoursFaqAnswer } from "@/components/hours/HoursFaqAnswer"
+
+const REGULAR_HOURS_ANSWER =
+  "We're open Monday through Thursday 11:30 AM to 9 PM, and Friday through Sunday 11:30 AM to 10 PM."
 
 const FAQ_ITEMS = [
   {
     question: "What are your hours?",
-    answer:
-      "We're open Monday through Thursday 11:30 AM to 9 PM, and Friday through Sunday 11:30 AM to 10 PM.",
+    answer: REGULAR_HOURS_ANSWER,
   },
   {
     question: "Do you take reservations?",
@@ -289,6 +293,7 @@ export default function HomePage() {
                 <div className="text-sm">
                   <p>Mon&ndash;Thu: 11:30 AM &ndash; 9:00 PM</p>
                   <p>Fri&ndash;Sun: 11:30 AM &ndash; 10:00 PM</p>
+                  <HolidayHoursNotice />
                   <p className="mt-2 font-medium text-oro-600">
                     Happy Hour: {LOCATION.happyHour}
                   </p>
@@ -452,7 +457,11 @@ export default function HomePage() {
                   {item.question}
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground">
-                  {item.answer}
+                  {item.question === "What are your hours?" ? (
+                    <HoursFaqAnswer />
+                  ) : (
+                    item.answer
+                  )}
                 </AccordionContent>
               </AccordionItem>
             ))}
