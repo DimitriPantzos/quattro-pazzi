@@ -151,7 +151,14 @@ export function getOpenStatus(now: Date = new Date()): OpenStatus {
   }
 }
 
+export const REGULAR_HOURS_FAQ_ANSWER =
+  "We're open Monday through Thursday 11:30 AM to 9 PM, and Friday through Sunday 11:30 AM to 10 PM."
+
 export function getHolidayFaqSuffix(now: Date = new Date()): string {
   if (!isHolidayNoticeVisible(now)) return ""
   return " Holiday hours: Christmas Eve, Thursday, December 24, 11 AM – 9 PM. Limited reservations remaining. Please call ahead. Christmas Day, Friday, December 25, closed."
+}
+
+export function getHoursFaqAnswer(now: Date = new Date()): string {
+  return `${REGULAR_HOURS_FAQ_ANSWER}${getHolidayFaqSuffix(now)}`
 }

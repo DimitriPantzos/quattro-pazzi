@@ -3,8 +3,10 @@ import { describe, it } from "node:test"
 import { LOCATION } from "../lib/locations.ts"
 import {
   HOLIDAY_HOURS,
+  REGULAR_HOURS_FAQ_ANSWER,
   getEffectiveHours,
   getHolidayFaqSuffix,
+  getHoursFaqAnswer,
   getOpenStatus,
   getZonedNow,
   isHolidayNoticeVisible,
@@ -65,6 +67,8 @@ describe("America/New_York holiday hours", () => {
     assert.equal(isHolidayNoticeVisible(dayAfter), false)
     assert.match(getHolidayFaqSuffix(christmasEve), /Limited reservations remaining/)
     assert.equal(getHolidayFaqSuffix(dayAfter), "")
+    assert.match(getHoursFaqAnswer(christmasEve), /Limited reservations remaining/)
+    assert.equal(getHoursFaqAnswer(dayAfter), REGULAR_HOURS_FAQ_ANSWER)
   })
 
   it("returns to regular Saturday hours after the holiday", () => {

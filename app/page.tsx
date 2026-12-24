@@ -1,7 +1,9 @@
 import Link from "next/link"
 import Image from "next/image"
+import { connection } from "next/server"
 import { Button } from "@/components/ui/button"
 import { LOCATION, BRAND, SOCIAL } from "@/lib/locations"
+import { getHoursFaqAnswer, REGULAR_HOURS_FAQ_ANSWER } from "@/lib/hours"
 import {
   Accordion,
   AccordionContent,
@@ -12,13 +14,10 @@ import { JsonLd } from "@/components/seo/JsonLd"
 import { HolidayHoursNotice } from "@/components/hours/HolidayHoursNotice"
 import { HoursFaqAnswer } from "@/components/hours/HoursFaqAnswer"
 
-const REGULAR_HOURS_ANSWER =
-  "We're open Monday through Thursday 11:30 AM to 9 PM, and Friday through Sunday 11:30 AM to 10 PM."
-
 const FAQ_ITEMS = [
   {
     question: "What are your hours?",
-    answer: REGULAR_HOURS_ANSWER,
+    answer: REGULAR_HOURS_FAQ_ANSWER,
   },
   {
     question: "Do you take reservations?",
@@ -56,7 +55,10 @@ const FOOD_PHOTOS = [
   { src: "/images/food/salad-duo.jpg", alt: "Arugula endive and La Scala salads", label: "Insalate" },
 ]
 
-export default function HomePage() {
+export default async function HomePage() {
+  await connection()
+  const hoursFaqAnswer = getHoursFaqAnswer()
+
   return (
     <>
       <JsonLd
@@ -68,7 +70,10 @@ export default function HomePage() {
             name: item.question,
             acceptedAnswer: {
               "@type": "Answer",
-              text: item.answer,
+              text:
+                item.question === "What are your hours?"
+                  ? hoursFaqAnswer
+                  : item.answer,
             },
           })),
         }}
