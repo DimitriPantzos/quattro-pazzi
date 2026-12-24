@@ -6,6 +6,7 @@ import { HeroSection } from "@/components/sections/HeroSection"
 import { ContactForm } from "@/components/forms/ContactForm"
 import { LOCATION, SOCIAL, BRAND } from "@/lib/locations"
 import { pageMetadata } from "@/lib/seo"
+import { HolidayHoursNotice } from "@/components/hours/HolidayHoursNotice"
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact Us | Location, Hours & Directions",
@@ -70,6 +71,7 @@ export default function ContactPage() {
                             </span>
                           </div>
                         ))}
+                        <HolidayHoursNotice />
                       </div>
                     </div>
                   </div>

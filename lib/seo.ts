@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { HOLIDAY_HOURS } from "./hours.ts"
 import { BRAND, LOCATION, SOCIAL } from "./locations.ts"
 
 const OG_IMAGE = {
@@ -99,4 +100,11 @@ export const restaurantSchema = {
       opens: to24Hour(h.open),
       closes: to24Hour(h.close),
     })),
+  specialOpeningHoursSpecification: HOLIDAY_HOURS.map((entry) => ({
+    "@type": "OpeningHoursSpecification",
+    validFrom: entry.date,
+    validThrough: entry.date,
+    opens: entry.closed || !entry.open ? "00:00" : to24Hour(entry.open),
+    closes: entry.closed || !entry.close ? "00:00" : to24Hour(entry.close),
+  })),
 }
