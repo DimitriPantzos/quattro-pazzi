@@ -3,7 +3,7 @@ import { LOCATION, type DayHours } from "./locations.ts"
 export const RESTAURANT_TIME_ZONE = "America/New_York"
 
 /** Visible holiday hours stay up through this calendar date in America/New_York. */
-export const HOLIDAY_NOTICE_LAST_DATE = "2026-12-25"
+export const HOLIDAY_NOTICE_LAST_DATE = "2027-01-01"
 
 export type SpecialHours = {
   date: string
@@ -37,6 +37,15 @@ export const HOLIDAY_HOURS: SpecialHours[] = [
     displayDate: "Friday, December 25",
     closed: true,
     displayHours: "Closed",
+  },
+  {
+    date: "2027-01-01",
+    label: "New Year's Day",
+    displayDate: "Friday, January 1",
+    closed: false,
+    open: "4:00 PM",
+    close: "10:00 PM",
+    displayHours: "4:00 PM – 10:00 PM, dinner only",
   },
 ]
 
@@ -95,8 +104,14 @@ export function getSpecialHoursForDate(date: string): SpecialHours | undefined {
   return HOLIDAY_HOURS.find((entry) => entry.date === date)
 }
 
+export function getVisibleHolidayHours(now: Date = new Date()): SpecialHours[] {
+  const today = getZonedNow(now).date
+  if (today > HOLIDAY_NOTICE_LAST_DATE) return []
+  return HOLIDAY_HOURS.filter((entry) => entry.date >= today)
+}
+
 export function isHolidayNoticeVisible(now: Date = new Date()): boolean {
-  return getZonedNow(now).date <= HOLIDAY_NOTICE_LAST_DATE
+  return getVisibleHolidayHours(now).length > 0
 }
 
 export function getRegularHoursForWeekday(weekday: string): DayHours | undefined {
@@ -151,7 +166,24 @@ export function getOpenStatus(now: Date = new Date()): OpenStatus {
   }
 }
 
+export const REGULAR_HOURS_FAQ_ANSWER =
+  "We're open Monday through Thursday 11:30 AM to 9 PM, and Friday through Sunday 11:30 AM to 10 PM."
+
 export function getHolidayFaqSuffix(now: Date = new Date()): string {
-  if (!isHolidayNoticeVisible(now)) return ""
-  return " Holiday hours: Christmas Eve, Thursday, December 24, 11 AM – 9 PM. Limited reservations remaining. Please call ahead. Christmas Day, Friday, December 25, closed."
+  const visible = getVisibleHolidayHours(now)
+  if (visible.length === 0) return ""
+
+  const parts = visible.map((entry) => {
+    if (entry.closed) {
+      return `${entry.label}, ${entry.displayDate}, closed`
+    }
+    const note = entry.note ? ` ${entry.note}` : ""
+    return `${entry.label}, ${entry.displayDate}, ${entry.displayHours}.${note}`
+  })
+
+  return ` Holiday hours: ${parts.join(" ")}`
+}
+
+export function getHoursFaqAnswer(now: Date = new Date()): string {
+  return `${REGULAR_HOURS_FAQ_ANSWER}${getHolidayFaqSuffix(now)}`
 }

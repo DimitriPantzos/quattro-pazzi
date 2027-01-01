@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react"
 import {
-  HOLIDAY_HOURS,
   getOpenStatus,
+  getVisibleHolidayHours,
   isHolidayNoticeVisible,
 } from "@/lib/hours"
 
@@ -25,6 +25,7 @@ export function HolidayHoursNoticeClient({
   if (!isHolidayNoticeVisible(now)) return null
 
   const status = getOpenStatus(now)
+  const visibleHours = getVisibleHolidayHours(now)
 
   return (
     <div
@@ -47,7 +48,7 @@ export function HolidayHoursNoticeClient({
           {status.label}
         </span>
       </p>
-      {HOLIDAY_HOURS.map((entry) => (
+      {visibleHours.map((entry) => (
         <p key={entry.date} className="text-muted-foreground">
           <span className="font-medium text-foreground">
             {entry.label} · {entry.displayDate}:

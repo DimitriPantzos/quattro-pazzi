@@ -1,7 +1,9 @@
 import Link from "next/link"
 import Image from "next/image"
+import { connection } from "next/server"
 import { Button } from "@/components/ui/button"
 import { LOCATION, BRAND, SOCIAL } from "@/lib/locations"
+import { getHoursFaqAnswer } from "@/lib/hours"
 import {
   Accordion,
   AccordionContent,
@@ -56,7 +58,10 @@ const FOOD_PHOTOS = [
   { src: "/images/food/salad-duo.jpg", alt: "Arugula endive and La Scala salads", label: "Insalate" },
 ]
 
-export default function HomePage() {
+export default async function HomePage() {
+  await connection()
+  const hoursFaqAnswer = getHoursFaqAnswer()
+
   return (
     <>
       <JsonLd
@@ -68,7 +73,10 @@ export default function HomePage() {
             name: item.question,
             acceptedAnswer: {
               "@type": "Answer",
-              text: item.answer,
+              text:
+                item.question === "What are your hours?"
+                  ? hoursFaqAnswer
+                  : item.answer,
             },
           })),
         }}
